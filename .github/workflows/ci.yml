@@ -14,5 +14,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run Multimodal Integration & Benchmark Suite
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: "frontend/package-lock.json"
+      - name: Typecheck & Build React Frontend
+        working-directory: ./frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Run Python Backend & Multimodal Benchmark Suite
         run: python3 -m unittest discover -s tests -v

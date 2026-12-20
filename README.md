@@ -74,14 +74,20 @@ flowchart LR
 
 ## Quick Start
 
-### 1. Local Zero-Dependency Studio
+### 1. Full-Stack Development (Python API + React/Vite HMR)
 
 ```bash
 git clone https://github.com/Shreya-M19/BioSynth-Studio.git
 cd BioSynth-Studio
+
+# Terminal 1 — Start Python Backend API (:8765)
 make dev
-# Open http://127.0.0.1:8765
+
+# Terminal 2 — Start React + TypeScript + Tailwind Vite Dev Server (:5173)
+cd frontend && npm install && npm run dev
 ```
+
+*(Note: `make dev` on port `8765` also serves the pre-built production React bundle from `public/` directly with zero Node runtime required.)*
 
 ### 2. Run Automated Integration & 9-Suite Benchmark Tests
 

@@ -90,7 +90,7 @@ class TestBioSynthPlatform(unittest.TestCase):
         self.assertEqual(status, 200)
         html = html_bytes.decode("utf-8")
         self.assertIn("BioSynth Studio", html)
-        self.assertIn("5. Live Evaluation", html)
+        self.assertIn('<div id="root"></div>', html)
 
     def test_02_model_filtering_across_families_and_regimes(self) -> None:
         diff = self._get("/api/models?family=diffusion")

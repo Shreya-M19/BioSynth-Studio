@@ -20,7 +20,7 @@ from backend.model_registry import OPEN_WEIGHT_MODELS, get_model_by_id
 PHI_PATTERNS: list[tuple[str, str]] = [
     (r"\b(?:MRN|Medical Record|Patient ID)[:\s#-]*[A-Z0-9-]{4,14}\b", "[REDACTED_MRN]"),
     (r"\b\d{3}-\d{2}-\d{4}\b", "[REDACTED_SSN]"),
-    (r"\b(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b", "[REDACTED_PHONE]"),
+    (r"(?:(?:\+?1[-.\s]?)?\(\d{3}\)[-.\s]?\d{3}[-.\s]?\d{4}|\b(?:\+?1[-.\s]?)?\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b)", "[REDACTED_PHONE]"),
     (r"\b(?:0?[1-9]|1[0-2])[/-](?:0?[1-9]|[12]\d|3[01])[/-](?:19|20)\d{2}\b", "[SHIFTED_DATE]"),
     (r"\b(?:Patient|Pt\.?|Name)[:\s]+[A-Z][a-z]+\s+[A-Z][a-z]+\b", "Patient: [REDACTED_NAME]"),
     (r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b", "[REDACTED_EMAIL]"),

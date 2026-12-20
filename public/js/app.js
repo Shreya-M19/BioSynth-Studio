@@ -21,6 +21,10 @@ const state = {
 
 async function detectBackendMode() {
   if (state.useBrowserEngine !== null) return state.useBrowserEngine;
+  if (typeof window !== "undefined" && window.location.hostname.endsWith("github.io")) {
+    state.useBrowserEngine = true;
+    return true;
+  }
   try {
     const res = await fetch("/api/health", { headers: { Accept: "application/json" } });
     const ctype = res.headers.get("content-type") || "";

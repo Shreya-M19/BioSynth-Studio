@@ -1,0 +1,77 @@
+version: "3.9"
+
+services:
+  control-plane:
+    build:
+      context: .
+      dockerfile: workers/Dockerfile.control-plane
+    ports:
+      - "8765:8765"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - BIOSYNTH_PORT=8765
+      - BIOSYNTH_DATA_DIR=/app/data
+
+  worker-llm-chem:
+    build:
+      context: .
+      dockerfile: workers/Dockerfile.llm-chem
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      - ./data:/app/data
+      - hf-cache:/root/.cache/huggingface
+
+  worker-omics:
+    build:
+      context: .
+      dockerfile: workers/Dockerfile.omics
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      - ./data:/app/data
+
+  worker-vision-2d:
+    build:
+      context: .
+      dockerfile: workers/Dockerfile.vision-2d
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      - ./data:/app/data
+      - hf-cache:/root/.cache/huggingface
+
+  worker-vision-3d:
+    build:
+      context: .
+      dockerfile: workers/Dockerfile.vision-3d
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    volumes:
+      - ./data:/app/data
+      - monai-zoo:/root/.cache/monai
+
+volumes:
+  hf-cache:
+  monai-zoo:

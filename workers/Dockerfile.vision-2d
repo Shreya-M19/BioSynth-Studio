@@ -1,0 +1,8 @@
+FROM nvidia/cuda:12.4.1-cudnn-runtime-ubuntu22.04
+WORKDIR /app
+RUN apt-get update && apt-get install -y python3 python3-pip libopenslide0 git && rm -rf /var/lib/apt/lists/*
+COPY pyproject.toml ./
+RUN pip3 install --no-cache-dir .[gpu-vision-2d]
+COPY backend ./backend
+COPY workers ./workers
+CMD ["python3", "-c", "print('2D Vision Worker Ready (RoentGen-v2 / PixCell / Medfusion / StyleGAN2-ADA / CUT)')"]

@@ -4,7 +4,11 @@
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-teal.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-38bdf8.svg)](pyproject.toml)
-[![Open-Weight Models](https://img.shields.io/badge/Open--Weight_Models-34%2B_Curated-2dd4bf.svg)](backend/model_registry.py)
+[![Open-Weight Models](https://img.shields.io/badge/Open--Weight_Models-43_Curated-2dd4bf.svg)](backend/model_registry.py)
+[![Live Demo](https://img.shields.io/badge/Live_App-GitHub_Pages-10b981.svg)](https://shreya-m19.github.io/BioSynth-Studio/)
+
+- **Live Web Application:** https://shreya-m19.github.io/BioSynth-Studio/
+- **GitHub Repository:** https://github.com/Shreya-M19/BioSynth-Studio
 
 **BioSynth Studio** unifies **textual & biological sequence modalities** (small molecules, proteins/DNA, single-cell & bulk gene expression, clinical trial protocols/CDISC cohorts, longitudinal HL7 FHIR R4 EHRs) and **2D/3D medical imaging modalities** (volumetric CT, chest X-rays, pan-cancer histopathology WSI tiles, multi-contrast MRI, echocardiography/ultrasound, dermoscopy, retinal OCT/fundus) across **Diffusion / Rectified Flow**, **GAN**, **VAE / VQ-VAE**, and **Biomedical Transformer / LLM** open-weight models.
 

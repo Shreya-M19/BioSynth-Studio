@@ -6,6 +6,7 @@ import {
   renderTelemetrySVG,
   renderPrivacyAuditPanel,
 } from "./viewers.js";
+import { handleBrowserApi } from "./browser_engine.js";
 
 const state = {
   allModels: [],
@@ -15,15 +16,34 @@ const state = {
   pollingTimer: null,
   activeJobId: null,
   sslAnchorName: null,
+  useBrowserEngine: null,
 };
 
+async function detectBackendMode() {
+  if (state.useBrowserEngine !== null) return state.useBrowserEngine;
+  try {
+    const res = await fetch("/api/health", { headers: { Accept: "application/json" } });
+    const ctype = res.headers.get("content-type") || "";
+    state.useBrowserEngine = !(res.ok && ctype.includes("application/json"));
+  } catch {
+    state.useBrowserEngine = true;
+  }
+  return state.useBrowserEngine;
+}
+
 async function apiGet(path) {
+  if (await detectBackendMode()) {
+    return handleBrowserApi("GET", path);
+  }
   const res = await fetch(path);
   if (!res.ok) throw new Error(`GET ${path} failed (${res.status})`);
   return res.json();
 }
 
 async function apiPost(path, body) {
+  if (await detectBackendMode()) {
+    return handleBrowserApi("POST", path, body);
+  }
   const res = await fetch(path, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
